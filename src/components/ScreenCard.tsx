@@ -91,7 +91,17 @@ export default function ScreenCard({ screen }: ScreenCardProps) {
   };
 
   return (
-    <Card className={`w-full rounded-xl p-3 shadow-lg ${color}`}>
+    <Card
+      className={`w-full rounded-xl p-3 shadow-lg ${
+        remainingTime === 0
+          ? "bg-red-600" // tiempo terminado
+          : start
+            ? "bg-green-600" // en marcha
+            : paused
+              ? "bg-blue-600" // pausado
+              : "bg-gray-600" // color inicial
+      }`}
+    >
       <h2 className="text-md font-bold text-white">Pantalla {screen.number}</h2>
 
       <div className="flex flex-col gap-1 text-sm">

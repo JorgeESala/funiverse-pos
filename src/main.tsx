@@ -9,9 +9,7 @@ createRoot(document.getElementById("root")!).render(
   <>
     <ThemeInit />
     <BrowserRouter>
-      <div className="dark">
-        <App />
-      </div>
+      <App />
     </BrowserRouter>
   </>,
 );
