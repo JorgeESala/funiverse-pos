@@ -21,10 +21,10 @@ export default function ScreenCard({ screen }: ScreenCardProps) {
   const [remainingTime, setRemainingTime] = useState(screen.assignedTime * 60);
   const [notes, setNotes] = useState(screen.notes);
   const [paid, setPaid] = useState(screen.paid);
-  const inicialColor = "!bg-gray-600";
+  const inicialColor = "!bg-gray-700";
   const pausedColor = "!bg-blue-500";
   const startedColor = "!bg-green-600";
-  const finishedColor = "!bg-red-700";
+  const finishedColor = "!bg-red-900";
   // const [color, setColor] = useState<string>("bg-black-200");
 
   const totalAssignedTime = hours * 60 + minutes;
@@ -124,7 +124,9 @@ export default function ScreenCard({ screen }: ScreenCardProps) {
       <h2 className="text-md font-bold text-white">Pantalla {screen.number}</h2>
 
       <div className="flex flex-col gap-1 text-sm">
-        <Label htmlFor={`hours-${screen.id}`}>Horas</Label>
+        <Label className="text-white" htmlFor={`hours-${screen.id}`}>
+          Horas
+        </Label>
         <TextInput
           id={`hours-${screen.id}`}
           type="number"
@@ -134,7 +136,9 @@ export default function ScreenCard({ screen }: ScreenCardProps) {
           onBlur={handleTimeChange}
         />
 
-        <Label htmlFor={`minutes-${screen.id}`}>Minutos</Label>
+        <Label className="text-white" htmlFor={`minutes-${screen.id}`}>
+          Minutos
+        </Label>
         <TextInput
           id={`minutes-${screen.id}`}
           type="number"
@@ -151,19 +155,21 @@ export default function ScreenCard({ screen }: ScreenCardProps) {
 
         <div className="flex gap-1">
           <Button size="xs" onClick={handleStart} disabled={!!start}>
-            Start
+            Iniciar
           </Button>
           <Button size="xs" onClick={handlePause} disabled={!start}>
-            Pause
+            Pausar
           </Button>
           <Button size="xs" color="red" onClick={handleStop}>
-            Stop
+            Detener
           </Button>
         </div>
       </div>
 
       <div className="mt-1 flex flex-col gap-1 text-sm">
-        <Label htmlFor={`notes-${screen.id}`}>Notas</Label>
+        <Label className="text-white" htmlFor={`notes-${screen.id}`}>
+          Notas
+        </Label>
         <Textarea
           id={`notes-${screen.id}`}
           value={notes}
@@ -185,7 +191,9 @@ export default function ScreenCard({ screen }: ScreenCardProps) {
             saveChanges({ paid: e.target.checked });
           }}
         />
-        <Label htmlFor={`paid-${screen.id}`}>Pagado</Label>
+        <Label className="text-white" htmlFor={`paid-${screen.id}`}>
+          Pagado
+        </Label>
       </div>
     </Card>
   );
