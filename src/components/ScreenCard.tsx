@@ -58,14 +58,29 @@ export default function ScreenCard({ screen }: ScreenCardProps) {
 
   const handleStart = () => {
     const now = Date.now();
-    setStart(now);
-    setPaused(undefined);
+
+    if (paused !== undefined) {
+      // Si estaba pausado, ajusta el start para que el contador siga desde ahí
+      const adjustedStart = now - (totalAssignedTime * 60 - paused) * 1000;
+      setStart(adjustedStart);
+      setPaused(undefined);
+      saveChanges({
+        start: adjustedStart,
+        paused: undefined,
+        assignedTime: totalAssignedTime,
+      });
+    } else {
+      // Si es un inicio normal
+      setStart(now);
+      setPaused(undefined);
+      saveChanges({
+        start: now,
+        paused: undefined,
+        assignedTime: totalAssignedTime,
+      });
+    }
+
     changeColor("bg-green-600");
-    saveChanges({
-      start: now,
-      paused: undefined,
-      assignedTime: totalAssignedTime,
-    });
   };
 
   const handlePause = () => {
@@ -94,12 +109,12 @@ export default function ScreenCard({ screen }: ScreenCardProps) {
     <Card
       className={`w-full rounded-xl p-3 shadow-lg ${
         remainingTime === 0
-          ? "bg-red-600" // tiempo terminado
+          ? "!bg-red-700" // tiempo terminado
           : start
-            ? "bg-green-600" // en marcha
+            ? "!bg-green-600" // en marcha
             : paused
-              ? "bg-blue-600" // pausado
-              : "bg-gray-600" // color inicial
+              ? "!bg-blue-500" // pausado
+              : "!bg-gray-600" // color inicial
       }`}
     >
       <h2 className="text-md font-bold text-white">Pantalla {screen.number}</h2>
@@ -144,7 +159,7 @@ export default function ScreenCard({ screen }: ScreenCardProps) {
       </div>
 
       <div className="mt-1 flex flex-col gap-1 text-sm">
-        <Label htmlFor={`notes-${screen.id}`}>Notes</Label>
+        <Label htmlFor={`notes-${screen.id}`}>Notas</Label>
         <Textarea
           id={`notes-${screen.id}`}
           value={notes}
@@ -153,7 +168,7 @@ export default function ScreenCard({ screen }: ScreenCardProps) {
             saveChanges({ notes: e.target.value });
           }}
           rows={2}
-          placeholder="Client notes..."
+          placeholder="Notas de la pantalla..."
         />
       </div>
 
@@ -166,7 +181,7 @@ export default function ScreenCard({ screen }: ScreenCardProps) {
             saveChanges({ paid: e.target.checked });
           }}
         />
-        <Label htmlFor={`paid-${screen.id}`}>Paid</Label>
+        <Label htmlFor={`paid-${screen.id}`}>Pagado</Label>
       </div>
     </Card>
   );
