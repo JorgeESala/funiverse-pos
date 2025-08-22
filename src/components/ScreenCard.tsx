@@ -21,7 +21,11 @@ export default function ScreenCard({ screen }: ScreenCardProps) {
   const [remainingTime, setRemainingTime] = useState(screen.assignedTime * 60);
   const [notes, setNotes] = useState(screen.notes);
   const [paid, setPaid] = useState(screen.paid);
-  const [color, setColor] = useState<string>("bg-black-200");
+  const inicialColor = "!bg-gray-600";
+  const pausedColor = "!bg-blue-500";
+  const startedColor = "!bg-green-600";
+  const finishedColor = "!bg-red-700";
+  // const [color, setColor] = useState<string>("bg-black-200");
 
   const totalAssignedTime = hours * 60 + minutes;
 
@@ -80,7 +84,7 @@ export default function ScreenCard({ screen }: ScreenCardProps) {
       });
     }
 
-    changeColor("bg-green-600");
+    // changeColor("bg-green-600");
   };
 
   const handlePause = () => {
@@ -101,20 +105,20 @@ export default function ScreenCard({ screen }: ScreenCardProps) {
     setRemainingTime(totalAssignedTime * 60);
   };
 
-  const changeColor = (newColor: string) => {
-    setColor(newColor);
-  };
+  // const changeColor = (newColor: string) => {
+  //   setColor(newColor);
+  // };
 
   return (
     <Card
       className={`w-full rounded-xl p-3 shadow-lg ${
         remainingTime === 0
-          ? "!bg-red-700" // tiempo terminado
+          ? finishedColor
           : start
-            ? "!bg-green-600" // en marcha
+            ? startedColor // en marcha
             : paused
-              ? "!bg-blue-500" // pausado
-              : "!bg-gray-600" // color inicial
+              ? pausedColor // pausado
+              : inicialColor // color inicial
       }`}
     >
       <h2 className="text-md font-bold text-white">Pantalla {screen.number}</h2>
